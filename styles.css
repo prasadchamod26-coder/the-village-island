@@ -12,3 +12,59 @@
 .language-picker select{max-width:145px;padding:9px 8px;border:1px solid var(--green);background:var(--cream);color:var(--green);font:600 11px 'DM Sans',sans-serif;border-radius:2px}
 @media(max-width:850px){.language-picker select{max-width:125px}}
 @media(max-width:620px){.site-header{gap:8px}.language-picker{margin-left:auto}.language-picker select{max-width:112px;padding:8px 5px}.menu-toggle{padding:4px}}
+
+/* Mobile contact and accessibility improvements */
+@media(max-width:620px){
+  .contact-card{
+    padding:20px;
+    min-width:0;
+  }
+
+  .contact-card p{
+    overflow-wrap:anywhere;
+  }
+
+  .contact-card .text-link{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:42px;
+    margin:7px 8px 7px 0;
+    padding:9px 10px;
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:3px;
+    font-size:12px;
+  }
+
+  .contact-card .text-link span{
+    margin-left:8px;
+  }
+
+  .contact-card a{
+    overflow-wrap:anywhere;
+  }
+
+  .brand strong{
+    font-size:11px;
+  }
+
+  .brand small{
+    font-size:7px;
+  }
+
+  .language-picker select{
+    font-size:11px;
+  }
+
+  .menu-toggle{
+    min-width:40px;
+    min-height:40px;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible{
+  outline:2px solid #c9c99f;
+  outline-offset:4px;
+}
