@@ -796,6 +796,85 @@ const filters = document.getElementById("places-filters");
 
 let activeFilter = "all";
 
+// Translate each destination introduction into the visitor's selected language.
+// Translations are cached on the visitor's device; English/Sinhala use the
+// carefully written originals already stored in placeDescriptions.
+const placeDescriptionTranslationCache = new Map();
+const placeDescriptionLanguageCodes = {
+  de: "de", fr: "fr", ru: "ru", zh: "zh-CN", ja: "ja",
+  it: "it", hi: "hi", ta: "ta", bn: "bn", ko: "ko"
+};
+
+async function translatePlaceDescription(name, targetLanguage) {
+  const original = placeDescriptions[name];
+  if (!original) return placesTranslations[targetLanguage]?.cardDesc || placesTranslations.en.cardDesc;
+  if (targetLanguage === "si" || targetLanguage === "en") {
+    return original[targetLanguage] || original.en;
+  }
+
+  const cacheKey = "villagePlaceDescription:" + targetLanguage + ":" + name;
+  const inMemory = placeDescriptionTranslationCache.get(cacheKey);
+  if (inMemory) return inMemory;
+
+  try {
+    const saved = localStorage.getItem(cacheKey);
+    if (saved) {
+      placeDescriptionTranslationCache.set(cacheKey, saved);
+      return saved;
+    }
+  } catch (_) {}
+
+  const target = placeDescriptionLanguageCodes[targetLanguage];
+  if (!target) return original.en;
+
+  const endpoint = "https://translate.googleapis.com/translate_a/single?" +
+    new URLSearchParams({
+      client: "gtx",
+      sl: "en",
+      tl: target,
+      dt: "t",
+      q: original.en
+    }).toString();
+
+  try {
+    const response = await fetch(endpoint);
+    if (!response.ok) throw new Error("Translation service unavailable");
+    const data = await response.json();
+    const translated = Array.isArray(data?.[0])
+      ? data[0].map(part => part?.[0] || "").join("").trim()
+      : "";
+    if (!translated) throw new Error("Empty translation");
+
+    placeDescriptionTranslationCache.set(cacheKey, translated);
+    try { localStorage.setItem(cacheKey, translated); } catch (_) {}
+    return translated;
+  } catch (error) {
+    console.warn("Could not translate destination description:", name, error);
+    return original.en;
+  }
+}
+
+function observePlaceDescription(description, name, language) {
+  const update = async () => {
+    const translated = await translatePlaceDescription(name, language);
+    if (description.isConnected && currentPlacesLanguage === language) {
+      description.textContent = translated;
+    }
+  };
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        update();
+      }
+    }, { rootMargin: "160px" });
+    observer.observe(description);
+  } else {
+    update();
+  }
+}
+
 function makeDirectionsUrl(name) {
   return "https://www.google.com/maps/dir/?api=1" +
     "&origin=" + encodeURIComponent(ORIGIN) +
@@ -830,12 +909,11 @@ function renderPlaces() {
 
     const description = document.createElement("p");
     const destinationCopy = placeDescriptions[name];
-    const preferredLanguage = ["si", "en"].includes(currentPlacesLanguage)
-      ? currentPlacesLanguage
-      : "en";
+    const selectedLanguage = currentPlacesLanguage;
     description.textContent =
-      destinationCopy?.[preferredLanguage] ||
-      placesTranslations[currentPlacesLanguage].cardDesc;
+      destinationCopy?.[selectedLanguage] ||
+      destinationCopy?.en ||
+      placesTranslations[selectedLanguage].cardDesc;
     description.className = "place-card-description";
 
     const verifiedRoute = verifiedRoadRoutes[name];
@@ -865,6 +943,10 @@ function renderPlaces() {
 
     card.append(info, link);
     grid.appendChild(card);
+
+    if (selectedLanguage !== "si" && selectedLanguage !== "en") {
+      observePlaceDescription(description, name, selectedLanguage);
+    }
   });
 
   count.textContent = filtered.length + " " + placesTranslations[currentPlacesLanguage].places;
