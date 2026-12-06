@@ -298,3 +298,11 @@
 .place-route-approx {
   color: #927343 !important;
 }
+
+
+.place-card-description {
+  line-height: 1.7;
+  color: #667064;
+  font-size: 13px;
+  margin-top: 8px;
+}
