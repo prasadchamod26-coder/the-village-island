@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prasadchamod26-coder.github.io/the-village-island/sitemap.xml
