@@ -875,6 +875,93 @@ function observePlaceDescription(description, name, language) {
   }
 }
 
+// Real destination photos are discovered from Wikimedia Commons.
+// If the exact place cannot be matched confidently, no unrelated photo is shown.
+const placePhotoCache = new Map();
+
+function photoSearchTerms(name) {
+  const stop = new Set(["the","and","of","near","sri","lanka","beach","temple","falls","waterfall","national","park","island","lake","river","viewpoint","point","garden","sanctuary","project","entrance","hill","rock","fort","ella"]);
+  return name.toLowerCase().replace(/[^a-z0-9\\s-]/g, " ").split(/\\s+/)
+    .filter(word => word.length > 2 && !stop.has(word));
+}
+
+async function findPlacePhoto(name) {
+  if (placePhotoCache.has(name)) return placePhotoCache.get(name);
+  const cacheKey = "villagePlacePhoto:" + name;
+  try {
+    const saved = localStorage.getItem(cacheKey);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      placePhotoCache.set(name, parsed);
+      return parsed;
+    }
+  } catch (_) {}
+
+  const terms = photoSearchTerms(name);
+  if (!terms.length) return null;
+  const params = new URLSearchParams({
+    action: "query", generator: "search",
+    gsrsearch: "filemime:bitmap " + terms.join(" "),
+    gsrnamespace: "6", gsrlimit: "8",
+    prop: "imageinfo", iiprop: "url|extmetadata",
+    iiurlwidth: "480", format: "json", origin: "*"
+  });
+
+  try {
+    const response = await fetch("https://commons.wikimedia.org/w/api.php?" + params);
+    if (!response.ok) throw new Error("Commons request failed");
+    const data = await response.json();
+    const pages = Object.values(data?.query?.pages || {});
+    const ranked = pages.map(page => {
+      const title = (page.title || "").toLowerCase();
+      return { page, matches: terms.filter(term => title.includes(term)).length };
+    }).filter(item => item.matches >= Math.min(2, terms.length))
+      .sort((a, b) => b.matches - a.matches);
+    if (!ranked.length) {
+      placePhotoCache.set(name, null);
+      try { localStorage.setItem(cacheKey, "null"); } catch (_) {}
+      return null;
+    }
+    const info = ranked[0].page.imageinfo?.[0];
+    if (!info?.thumburl || !info?.descriptionurl) return null;
+    const meta = info.extmetadata || {};
+    const clean = value => (value || "").replace(/<[^>]*>/g, "").trim();
+    const photo = {
+      src: info.thumburl, page: info.descriptionurl,
+      artist: clean(meta.Artist?.value),
+      license: clean(meta.LicenseShortName?.value)
+    };
+    placePhotoCache.set(name, photo);
+    try { localStorage.setItem(cacheKey, JSON.stringify(photo)); } catch (_) {}
+    return photo;
+  } catch (error) {
+    console.warn("Destination photo lookup failed:", name, error);
+    return null;
+  }
+}
+
+function loadPlacePhoto(image, credit, name) {
+  const load = async () => {
+    const photo = await findPlacePhoto(name);
+    if (!photo || !image.isConnected) return;
+    image.src = photo.src;
+    image.alt = name + " — destination photograph";
+    image.hidden = false;
+    credit.href = photo.page;
+    credit.textContent = [photo.artist, photo.license].filter(Boolean).join(" · ") || "Photo source";
+    credit.hidden = false;
+  };
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        load();
+      }
+    }, { rootMargin: "220px" });
+    observer.observe(image);
+  } else load();
+}
+
 function makeDirectionsUrl(name) {
   return "https://www.google.com/maps/dir/?api=1" +
     "&origin=" + encodeURIComponent(ORIGIN) +
@@ -904,8 +991,27 @@ function renderPlaces() {
     label.className = "place-card-category";
     label.textContent = placesTranslations[currentPlacesLanguage].categories[["beaches","nature","wildlife","culture","mountains","water"].indexOf(category)] || categoryNames[category];
 
+    const headingRow = document.createElement("div");
+    headingRow.className = "place-heading-row";
+
+    const photo = document.createElement("img");
+    photo.className = "place-card-photo";
+    photo.loading = "lazy";
+    photo.hidden = true;
+
     const heading = document.createElement("h3");
     heading.textContent = name;
+    const headingText = document.createElement("div");
+    headingText.className = "place-heading-text";
+    headingText.appendChild(heading);
+
+    const photoCredit = document.createElement("a");
+    photoCredit.className = "place-photo-credit";
+    photoCredit.target = "_blank";
+    photoCredit.rel = "noopener noreferrer";
+    photoCredit.hidden = true;
+    headingText.appendChild(photoCredit);
+    headingRow.append(photo, headingText);
 
     const description = document.createElement("p");
     const destinationCopy = placeDescriptions[name];
@@ -928,9 +1034,9 @@ function renderPlaces() {
         "aria-label",
         `${verifiedRoute ? "Checked" : "Approximate planning estimate"} driving distance from The Village Island: ${route.distance}, approximately ${route.duration}. Confirm route in Google Maps.`
       );
-      info.append(label, heading, description, routeInfo);
+      info.append(label, headingRow, description, routeInfo);
     } else {
-      info.append(label, heading, description);
+      info.append(label, headingRow, description);
     }
 
     const link = document.createElement("a");
@@ -943,6 +1049,7 @@ function renderPlaces() {
 
     card.append(info, link);
     grid.appendChild(card);
+    loadPlacePhoto(photo, photoCredit, name);
 
     if (selectedLanguage !== "si" && selectedLanguage !== "en") {
       observePlaceDescription(description, name, selectedLanguage);
