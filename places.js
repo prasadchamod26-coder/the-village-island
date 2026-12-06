@@ -943,7 +943,8 @@ async function findPlacePhoto(name) {
 function loadPlacePhoto(image, credit, name) {
   const load = async () => {
     const photo = await findPlacePhoto(name);
-    if (!photo || !image.isConnected) return;
+    if (!image.isConnected) return;
+    if (!photo) { image.hidden = true; return; }
     image.src = photo.src;
     image.alt = name + " — destination photograph";
     image.hidden = false;
@@ -997,7 +998,7 @@ function renderPlaces() {
     const photo = document.createElement("img");
     photo.className = "place-card-photo";
     photo.loading = "lazy";
-    photo.hidden = true;
+    photo.hidden = false;
 
     const heading = document.createElement("h3");
     heading.textContent = name;
