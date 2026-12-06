@@ -11,6 +11,130 @@ const verifiedRoadRoutes = {
   "Chandrika Lake": { distance: "19.9 km", duration: "27 min" }
 };
 
+
+// Approximate planning estimates for all listed destinations.
+// Rounded estimates based on approximate map positions; NOT verified turn-by-turn routes.
+// Confirm the live route and access point in Google Maps before travelling.
+const approximateRoadRoutes = {
+  "Nilwella Underwater Gallery": { distance: "20 km", duration: "30 min" },
+  "Kirinda Beach": { distance: "90 km", duration: "120 min" },
+  "Galle Dutch Fort": { distance: "70 km", duration: "95 min" },
+  "Galle Lighthouse": { distance: "70 km", duration: "95 min" },
+  "Dondra Head Lighthouse": { distance: "35 km", duration: "50 min" },
+  "Koggala Stilt Fishermen": { distance: "55 km", duration: "75 min" },
+  "Hiriketiya Beach": { distance: "20 km", duration: "30 min" },
+  "Silent Beach": { distance: "20 km", duration: "30 min" },
+  "Talpe Natural Pool": { distance: "65 km", duration: "85 min" },
+  "Unawatuna Beach": { distance: "70 km", duration: "95 min" },
+  "Jungle Beach - Rumassala": { distance: "70 km", duration: "95 min" },
+  "Hikkaduwa Coral Reef": { distance: "85 km", duration: "115 min" },
+  "Mirissa Beach": { distance: "45 km", duration: "70 min" },
+  "Coconut Tree Hill": { distance: "45 km", duration: "70 min" },
+  "Parrot Rock": { distance: "45 km", duration: "70 min" },
+  "Weligama Beach": { distance: "45 km", duration: "70 min" },
+  "Blue Beach Island": { distance: "20 km", duration: "30 min" },
+  "Seethagalla Natural Seawater Pool": { distance: "25 km", duration: "40 min" },
+  "Bathigama Turtle Beach": { distance: "20 km", duration: "30 min" },
+  "Dickwella Bay": { distance: "20 km", duration: "30 min" },
+  "Pehembiya Beach": { distance: "20 km", duration: "30 min" },
+  "Goyambokka Beach": { distance: "20 km", duration: "30 min" },
+  "Paraiwella Beach and Hill Garden": { distance: "20 km", duration: "30 min" },
+  "Rekawa Turtle Beach": { distance: "25 km", duration: "40 min" },
+  "Pallikaduwa Beach": { distance: "15 km", duration: "25 min" },
+  "Medaketiya Beach": { distance: "15 km", duration: "25 min" },
+  "Marakolliya Beach": { distance: "20 km", duration: "30 min" },
+  "Unakuruwa Beach": { distance: "20 km", duration: "30 min" },
+  "Beliwaththa Beach": { distance: "20 km", duration: "30 min" },
+  "Seenimodara Beach": { distance: "20 km", duration: "30 min" },
+  "Secret Jungle Beach": { distance: "50 km", duration: "65 min" },
+  "Pelena Beach": { distance: "45 km", duration: "70 min" },
+  "Taprobane Island": { distance: "45 km", duration: "70 min" },
+  "Turtle View Point": { distance: "20 km", duration: "30 min" },
+  "Madunagala Hot Springs": { distance: "40 km", duration: "60 min" },
+  "Ussangoda National Park": { distance: "40 km", duration: "60 min" },
+  "Sinharaja Rainforest": { distance: "60 km", duration: "80 min" },
+  "Sinharaja Kurulugala Entrance": { distance: "45 km", duration: "70 min" },
+  "Sinharaja Pitadeniya Entrance": { distance: "65 km", duration: "85 min" },
+  "Patna Sliding Rock": { distance: "45 km", duration: "70 min" },
+  "Sathmahal Ella": { distance: "45 km", duration: "70 min" },
+  "Kekuna Ella": { distance: "55 km", duration: "75 min" },
+  "Pena Ella": { distance: "45 km", duration: "70 min" },
+  "Kiruwana Ella": { distance: "40 km", duration: "60 min" },
+  "Pusmella Falls": { distance: "40 km", duration: "60 min" },
+  "Olu Dola": { distance: "30 km", duration: "45 min" },
+  "Kosgahadola Falls": { distance: "25 km", duration: "40 min" },
+  "Biso Ella": { distance: "30 km", duration: "45 min" },
+  "Atha Mala Ella": { distance: "40 km", duration: "60 min" },
+  "Kalu Wala Akuressa": { distance: "35 km", duration: "50 min" },
+  "Hulan Wanguwa": { distance: "45 km", duration: "70 min" },
+  "Buluthota Ella": { distance: "45 km", duration: "70 min" },
+  "Galdola Ella": { distance: "40 km", duration: "60 min" },
+  "Silver Pot Ereporuwa": { distance: "35 km", duration: "50 min" },
+  "Handapan Ella": { distance: "55 km", duration: "75 min" },
+  "Lankaberiya Waterfall": { distance: "60 km", duration: "80 min" },
+  "Hummanaya Blow Hole": { distance: "20 km", duration: "30 min" },
+  "Tangalle Lagoon": { distance: "15 km", duration: "25 min" },
+  "Dandeniya Wewa": { distance: "10 km", duration: "15 min" },
+  "Yala National Park": { distance: "120 km", duration: "160 min" },
+  "Bundala National Park": { distance: "70 km", duration: "95 min" },
+  "Ridiyagama Safari Park": { distance: "40 km", duration: "60 min" },
+  "Udawalawe National Park": { distance: "50 km", duration: "65 min" },
+  "Udawalawe Elephant Transit Home": { distance: "55 km", duration: "75 min" },
+  "Wirawila Bird Sanctuary": { distance: "80 km", duration: "105 min" },
+  "Kalametiya Bird Sanctuary": { distance: "30 km", duration: "45 min" },
+  "Kosgoda Turtle Conservation Project": { distance: "100 km", duration: "135 min" },
+  "Mirissa Whale Watching Harbour": { distance: "45 km", duration: "70 min" },
+  "Weligama Snake Farm": { distance: "30 km", duration: "45 min" },
+  "Rekawa Turtle Lagoon": { distance: "20 km", duration: "30 min" },
+  "Dry Zone Botanic Gardens - Mirijjawila": { distance: "60 km", duration: "80 min" },
+  "Kahandagala Aranya Senasanaya": { distance: "10 km", duration: "15 min" },
+  "Kirinda Raja Maha Vihara": { distance: "90 km", duration: "120 min" },
+  "Mulkirigala Raja Maha Vihara": { distance: "5 km", duration: "10 min" },
+  "Parevi Duwa Temple": { distance: "35 km", duration: "50 min" },
+  "Weherahena Temple": { distance: "30 km", duration: "45 min" },
+  "Japanese Peace Pagoda - Rumassala": { distance: "70 km", duration: "95 min" },
+  "Wewurukannala Temple": { distance: "20 km", duration: "30 min" },
+  "Sithamgallena Raja Maha Viharaya": { distance: "40 km", duration: "60 min" },
+  "Katuwana Dutch Fort": { distance: "20 km", duration: "30 min" },
+  "Kataragama Temple": { distance: "95 km", duration: "125 min" },
+  "Kiri Vehera - Kataragama": { distance: "100 km", duration: "135 min" },
+  "Sella Kataragama": { distance: "95 km", duration: "125 min" },
+  "Wedihitikanda Temple": { distance: "95 km", duration: "125 min" },
+  "Kebiliththa Devalaya": { distance: "140 km", duration: "185 min" },
+  "Kataragama Museum": { distance: "95 km", duration: "125 min" },
+  "Tissamaharama Raja Maha Vihara": { distance: "85 km", duration: "115 min" },
+  "Yatala Stupa": { distance: "85 km", duration: "115 min" },
+  "Sandagiri Stupa": { distance: "90 km", duration: "120 min" },
+  "Maduwanwela Walawwa": { distance: "40 km", duration: "60 min" },
+  "Sinharaja Aranya Senasanaya": { distance: "65 km", duration: "90 min" },
+  "Agrabodhi Temple - Weligama": { distance: "45 km", duration: "70 min" },
+  "Sankhapala Temple": { distance: "65 km", duration: "85 min" },
+  "Rambha Viharaya": { distance: "45 km", duration: "70 min" },
+  "Sri Bodhiraja Temple": { distance: "35 km", duration: "50 min" },
+  "Panamure Elephant Kraal": { distance: "35 km", duration: "50 min" },
+  "Weligama Clock Tower": { distance: "45 km", duration: "70 min" },
+  "Kushtarajagala Statue": { distance: "45 km", duration: "70 min" },
+  "Suriyakanda Mini World's End": { distance: "45 km", duration: "70 min" },
+  "Suriyakanda Morning Side": { distance: "45 km", duration: "70 min" },
+  "Gongala Mountain": { distance: "45 km", duration: "70 min" },
+  "Rakwana 10 Bends": { distance: "40 km", duration: "60 min" },
+  "Springwood Viewpoint": { distance: "30 km", duration: "45 min" },
+  "Nalagama Viewpoint": { distance: "10 km", duration: "15 min" },
+  "Ethabendigala": { distance: "90 km", duration: "120 min" },
+  "Diya Bubula": { distance: "25 km", duration: "40 min" },
+  "Madu River Boat Safari": { distance: "95 km", duration: "125 min" },
+  "Polwathu Ganga River Safari": { distance: "55 km", duration: "75 min" },
+  "Tissa Lake": { distance: "85 km", duration: "115 min" },
+  "Debarawewa": { distance: "80 km", duration: "105 min" },
+  "Detagamuwa Tank": { distance: "95 km", duration: "125 min" },
+  "Minikirula Wewa": { distance: "35 km", duration: "50 min" },
+  "Chandrika Lake": { distance: "20 km", duration: "30 min" },
+  "Udawalawe Dam": { distance: "50 km", duration: "65 min" },
+  "Kiriibban Wewa": { distance: "50 km", duration: "65 min" },
+  "Kawanthissa Lake": { distance: "35 km", duration: "50 min" },
+  "Liyangastota Anicut": { distance: "30 km", duration: "45 min" }
+};
+
 const places = [
   // BEACHES & COAST
   ["Nilwella Underwater Gallery","beaches"],
@@ -587,14 +711,17 @@ function renderPlaces() {
     description.textContent =
       placesTranslations[currentPlacesLanguage].cardDesc;
 
-    const route = verifiedRoadRoutes[name];
+    const verifiedRoute = verifiedRoadRoutes[name];
+    const route = verifiedRoute || approximateRoadRoutes[name];
     if (route) {
       const routeInfo = document.createElement("p");
-      routeInfo.className = "place-route-info";
-      routeInfo.textContent = `${route.distance} · ~${route.duration} drive`;
+      routeInfo.className = verifiedRoute
+        ? "place-route-info"
+        : "place-route-info place-route-approx";
+      routeInfo.textContent = `${verifiedRoute ? "" : "Approx. "}${route.distance} · ~${route.duration} drive`;
       routeInfo.setAttribute(
         "aria-label",
-        `Estimated driving distance from The Village Island: ${route.distance}, approximately ${route.duration}`
+        `${verifiedRoute ? "Checked" : "Approximate planning estimate"} driving distance from The Village Island: ${route.distance}, approximately ${route.duration}. Confirm route in Google Maps.`
       );
       info.append(label, heading, description, routeInfo);
     } else {
