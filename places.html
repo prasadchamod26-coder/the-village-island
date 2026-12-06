@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover beaches, waterfalls, wildlife parks, temples and beautiful destinations across Southern Sri Lanka from The Village Island, Modarawana.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://prasadchamod26-coder.github.io/the-village-island/places.html">
+  <meta property="og:title" content="Explore Southern Sri Lanka | The Village Island">
+  <meta property="og:description" content="Explore the beautiful destinations of Southern Sri Lanka. Find attractions and get directions from The Village Island.">
+  <meta property="og:type" content="website">
+  <title>Explore Southern Sri Lanka | The Village Island</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="places.css?v=20261206-1">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">VI</span>
+    <span><strong>THE VILLAGE ISLAND</strong><small>LIVE THE REAL SRI LANKA</small></span>
+  </a>
+
+  <nav aria-label="Main navigation">
+    <a href="index.html#story">Our Story</a>
+    <a href="index.html#experiences">Experiences</a>
+    <a href="index.html#discover">Discover</a>
+    <a href="places.html" aria-current="page">Explore Sri Lanka</a>
+    <a class="nav-cta" href="index.html#contact">Get in Touch</a>
+  </nav>
+
+  <a class="places-nav-link" href="index.html">← Home</a>
+</header>
+
+<main>
+  <section class="places-hero">
+    <div class="places-hero-content">
+      <p class="section-label">DISCOVER THE SOUTH</p>
+      <h1>Explore Southern<br><em>Sri Lanka.</em></h1>
+      <p>From beautiful beaches and hidden waterfalls to ancient temples, wildlife and mountain landscapes — discover the places that make Southern Sri Lanka special.</p>
+      <p class="places-origin">YOUR JOURNEY STARTS AT THE VILLAGE ISLAND · MODARAWANA</p>
+      <p class="places-route-note">Choose any destination to view the driving route, road distance and estimated travel time from The Village Island in Google Maps.</p>
+    </div>
+  </section>
+
+  <section class="places-intro">
+    <p class="section-label">A WORLD OF DISCOVERY</p>
+    <h2>Find your next<br><em>adventure.</em></h2>
+    <p>Explore destinations across Southern Sri Lanka. Search for a place, choose a category and open Google Maps to see the driving route from The Village Island.</p>
+
+    <label class="places-search-label" for="place-search">Search destinations</label>
+    <input id="place-search" type="search" placeholder="Search beaches, waterfalls, temples..." autocomplete="off">
+
+    <div class="places-filters" id="places-filters">
+      <button class="active" data-filter="all">All Places</button>
+      <button data-filter="beaches">Beaches & Coast</button>
+      <button data-filter="nature">Nature & Waterfalls</button>
+      <button data-filter="wildlife">Wildlife & Parks</button>
+      <button data-filter="culture">Temples & History</button>
+      <button data-filter="mountains">Mountains & Views</button>
+      <button data-filter="water">Lakes & Rivers</button>
+    </div>
+  </section>
+
+  <section class="places-directory">
+    <div class="places-results-heading">
+      <h2>Places to discover</h2>
+      <span id="places-count">Loading places...</span>
+    </div>
+    <div class="places-grid" id="places-grid"></div>
+    <p class="places-empty" id="places-empty" hidden>No destinations found. Try another search.</p>
+  </section>
+
+  <section class="places-note">
+    <p class="section-label">TRAVEL WITH CONFIDENCE</p>
+    <h2>Explore at your<br><em>own pace.</em></h2>
+    <p>Driving routes, distances and journey times can change depending on road conditions and your chosen route. Use Google Maps for the latest directions before travelling.</p>
+    <a class="button button-dark" href="https://www.google.com/maps/dir/?api=1&origin=6.1180974%2C80.7152545&destination=Modarawana%2C+Walasmulla%2C+Sri+Lanka&travelmode=driving" target="_blank" rel="noopener">Open Google Maps ↗</a>
+  </section>
+</main>
+
+<footer>
+  <a class="brand footer-brand" href="index.html">
+    <span class="brand-mark">VI</span>
+    <span><strong>THE VILLAGE ISLAND</strong><small>LIVE THE REAL SRI LANKA</small></span>
+  </a>
+  <span>© <span id="year"></span> The Village Island. Southern Sri Lanka.</span>
+</footer>
+
+<script src="places.js?v=20261206-1"></script>
+</body>
+</html>
