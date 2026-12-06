@@ -140,6 +140,398 @@ const categoryNames = {
   water: "Lakes & Rivers"
 };
 
+
+const placesTranslations = {
+  en: {
+    nav:["Our Story","Experiences","Discover","Get in Touch"],
+    home:"← Home",
+    heroLabel:"DISCOVER THE SOUTH",
+    heroTitle:"Explore Southern<br><em>Sri Lanka.</em>",
+    heroDesc:"From beautiful beaches and hidden waterfalls to ancient temples, wildlife and mountain landscapes — discover the places that make Southern Sri Lanka special.",
+    origin:"YOUR JOURNEY STARTS AT THE VILLAGE ISLAND · MODARAWANA",
+    routeNote:"Choose any destination to view the driving route, road distance and estimated travel time from The Village Island in Google Maps.",
+    introLabel:"A WORLD OF DISCOVERY",
+    introTitle:"Find your next<br><em>adventure.</em>",
+    introDesc:"Explore destinations across Southern Sri Lanka. Search for a place, choose a category and open Google Maps to see the driving route from The Village Island.",
+    searchLabel:"Search destinations",
+    placeholder:"Search beaches, waterfalls, temples...",
+    filters:["All Places","Beaches & Coast","Nature & Waterfalls","Wildlife & Parks","Temples & History","Mountains & Views","Lakes & Rivers"],
+    results:"Places to discover",
+    loading:"Loading places...",
+    empty:"No destinations found. Try another search.",
+    noteLabel:"TRAVEL WITH CONFIDENCE",
+    noteTitle:"Explore at your<br><em>own pace.</em>",
+    noteDesc:"Driving routes, distances and journey times can change depending on road conditions and your chosen route. Use Google Maps for the latest directions before travelling.",
+    mapButton:"Open Google Maps ↗",
+    cardDesc:"Explore this destination in Southern Sri Lanka.",
+    routeButton:"View Route, Distance & Time ↗",
+    categories:["Beaches & Coast","Nature & Waterfalls","Wildlife & Parks","Temples & History","Mountains & Views","Lakes & Rivers"],
+    places:"places",
+    footer:"The Village Island. Southern Sri Lanka."
+  },
+  si: {
+    nav:["අපේ කතාව","අත්දැකීම්","සංචාරක ස්ථාන","අප හා සම්බන්ධ වන්න"],
+    home:"← මුල් පිටුව",
+    heroLabel:"දකුණු පළාත ගවේෂණය කරන්න",
+    heroTitle:"දකුණු ශ්‍රී ලංකාව<br><em>ගවේෂණය කරන්න.</em>",
+    heroDesc:"සුන්දර වෙරළ තීරයන් සහ සැඟවුණු දියඇලිවල සිට පැරණි විහාරස්ථාන, වනජීවී උද්‍යාන සහ කඳුකර දර්ශන දක්වා දකුණු ශ්‍රී ලංකාවේ සුන්දර ස්ථාන සොයා යන්න.",
+    origin:"ඔබේ ගමන ඇරඹෙන්නේ THE VILLAGE ISLAND · මොදරවාන වෙතින්",
+    routeNote:"ඕනෑම ස්ථානයක් තෝරා The Village Island සිට රිය පැදවීමේ මාර්ගය, දුර සහ ඇස්තමේන්තුගත ගමන් කාලය Google Maps මඟින් බලන්න.",
+    introLabel:"ගවේෂණයට අලුත් ලෝකයක්",
+    introTitle:"ඔබේ මීළඟ<br><em>සංචාරය සොයාගන්න.</em>",
+    introDesc:"දකුණු ශ්‍රී ලංකාවේ සංචාරක ස්ථාන ගවේෂණය කරන්න. ස්ථානයක් සොයන්න, වර්ගයක් තෝරන්න, Google Maps මඟින් මාර්ගය බලන්න.",
+    searchLabel:"සංචාරක ස්ථාන සොයන්න",
+    placeholder:"වෙරළ, දියඇලි, විහාරස්ථාන සොයන්න...",
+    filters:["සියලු ස්ථාන","වෙරළ සහ මුහුදු තීරය","සොබාදහම සහ දියඇලි","වනජීවී සහ උද්‍යාන","විහාරස්ථාන සහ ඉතිහාසය","කඳු සහ දර්ශන","වැව් සහ ගංගා"],
+    results:"නැරඹිය හැකි ස්ථාන",
+    loading:"ස්ථාන පූරණය වෙමින්...",
+    empty:"ස්ථාන හමු නොවීය. වෙනත් වචනයක් සොයන්න.",
+    noteLabel:"විශ්වාසයෙන් සංචාරය කරන්න",
+    noteTitle:"ඔබේම<br><em>වේගයෙන් ගවේෂණය කරන්න.</em>",
+    noteDesc:"මාර්ග තත්ත්වය සහ ඔබ තෝරාගන්නා මාර්ගය අනුව දුර සහ ගමන් කාලය වෙනස් විය හැකිය. ගමනට පෙර නවතම මාර්ග තොරතුරු Google Maps මඟින් පරීක්ෂා කරන්න.",
+    mapButton:"Google Maps විවෘත කරන්න ↗",
+    cardDesc:"දකුණු ශ්‍රී ලංකාවේ මෙම ස්ථානය ගවේෂණය කරන්න.",
+    routeButton:"මාර්ගය, දුර සහ කාලය බලන්න ↗",
+    categories:["වෙරළ සහ මුහුදු තීරය","සොබාදහම සහ දියඇලි","වනජීවී සහ උද්‍යාන","විහාරස්ථාන සහ ඉතිහාසය","කඳු සහ දර්ශන","වැව් සහ ගංගා"],
+    places:"ස්ථාන",
+    footer:"The Village Island. දකුණු ශ්‍රී ලංකාව."
+  },
+  de: {
+    nav:["Unsere Geschichte","Erlebnisse","Entdecken","Kontakt"],
+    home:"← Startseite",
+    heroLabel:"DEN SÜDEN ENTDECKEN",
+    heroTitle:"Südliches Sri Lanka<br><em>entdecken.</em>",
+    heroDesc:"Entdecken Sie Strände, Wasserfälle, alte Tempel, Wildtiere und Berglandschaften im Süden Sri Lankas.",
+    origin:"IHRE REISE BEGINNT BEI THE VILLAGE ISLAND · MODARAWANA",
+    routeNote:"Wählen Sie ein Ziel, um Route, Straßenentfernung und geschätzte Fahrzeit in Google Maps zu sehen.",
+    introLabel:"EINE WELT VOLLER ENTDECKUNGEN",
+    introTitle:"Finden Sie Ihr nächstes<br><em>Abenteuer.</em>",
+    introDesc:"Entdecken Sie Reiseziele im Süden Sri Lankas. Suchen Sie einen Ort und öffnen Sie Google Maps für die Route.",
+    searchLabel:"Reiseziele suchen",
+    placeholder:"Strände, Wasserfälle, Tempel suchen...",
+    filters:["Alle Orte","Strände & Küste","Natur & Wasserfälle","Wildtiere & Parks","Tempel & Geschichte","Berge & Aussicht","Seen & Flüsse"],
+    results:"Sehenswürdigkeiten",
+    loading:"Orte werden geladen...",
+    empty:"Keine Ziele gefunden. Versuchen Sie eine andere Suche.",
+    noteLabel:"SICHER REISEN",
+    noteTitle:"Entdecken Sie in Ihrem<br><em>eigenen Tempo.</em>",
+    noteDesc:"Routen, Entfernungen und Fahrzeiten können sich je nach Straßenbedingungen ändern. Prüfen Sie vor der Fahrt Google Maps.",
+    mapButton:"Google Maps öffnen ↗",
+    cardDesc:"Entdecken Sie diesen Ort im Süden Sri Lankas.",
+    routeButton:"Route, Entfernung & Zeit anzeigen ↗",
+    categories:["Strände & Küste","Natur & Wasserfälle","Wildtiere & Parks","Tempel & Geschichte","Berge & Aussicht","Seen & Flüsse"],
+    places:"Orte",
+    footer:"The Village Island. Südliches Sri Lanka."
+  },
+  fr: {
+    nav:["Notre histoire","Expériences","Découvrir","Contact"],
+    home:"← Accueil",
+    heroLabel:"DÉCOUVREZ LE SUD",
+    heroTitle:"Explorez le sud<br><em>du Sri Lanka.</em>",
+    heroDesc:"Des plages magnifiques aux cascades cachées, en passant par les temples anciens, la faune et les montagnes, découvrez le sud du Sri Lanka.",
+    origin:"VOTRE VOYAGE COMMENCE À THE VILLAGE ISLAND · MODARAWANA",
+    routeNote:"Choisissez une destination pour voir l’itinéraire, la distance routière et la durée estimée dans Google Maps.",
+    introLabel:"UN MONDE À DÉCOUVRIR",
+    introTitle:"Trouvez votre prochaine<br><em>aventure.</em>",
+    introDesc:"Explorez les destinations du sud du Sri Lanka. Recherchez un lieu et ouvrez Google Maps pour voir l’itinéraire.",
+    searchLabel:"Rechercher des destinations",
+    placeholder:"Rechercher plages, cascades, temples...",
+    filters:["Tous les lieux","Plages et côte","Nature et cascades","Faune et parcs","Temples et histoire","Montagnes et vues","Lacs et rivières"],
+    results:"Lieux à découvrir",
+    loading:"Chargement des lieux...",
+    empty:"Aucune destination trouvée. Essayez une autre recherche.",
+    noteLabel:"VOYAGEZ EN TOUTE CONFIANCE",
+    noteTitle:"Explorez à votre<br><em>propre rythme.</em>",
+    noteDesc:"Les itinéraires, distances et durées peuvent varier selon l’état des routes. Consultez Google Maps avant de partir.",
+    mapButton:"Ouvrir Google Maps ↗",
+    cardDesc:"Découvrez cette destination dans le sud du Sri Lanka.",
+    routeButton:"Voir l’itinéraire, la distance et la durée ↗",
+    categories:["Plages et côte","Nature et cascades","Faune et parcs","Temples et histoire","Montagnes et vues","Lacs et rivières"],
+    places:"lieux",
+    footer:"The Village Island. Sud du Sri Lanka."
+  },
+  ru: {
+    nav:["Наша история","Впечатления","Открытия","Связаться"],
+    home:"← Главная",
+    heroLabel:"ОТКРОЙТЕ ЮГ",
+    heroTitle:"Откройте для себя<br><em>юг Шри-Ланки.</em>",
+    heroDesc:"Откройте красивые пляжи, скрытые водопады, древние храмы, дикую природу и горные пейзажи юга Шри-Ланки.",
+    origin:"ВАШЕ ПУТЕШЕСТВИЕ НАЧИНАЕТСЯ В THE VILLAGE ISLAND · MODARAWANA",
+    routeNote:"Выберите место, чтобы увидеть маршрут, расстояние по дорогам и примерное время в пути в Google Maps.",
+    introLabel:"МИР ОТКРЫТИЙ",
+    introTitle:"Найдите своё следующее<br><em>приключение.</em>",
+    introDesc:"Исследуйте достопримечательности юга Шри-Ланки. Найдите место и откройте маршрут в Google Maps.",
+    searchLabel:"Поиск мест",
+    placeholder:"Поиск пляжей, водопадов, храмов...",
+    filters:["Все места","Пляжи и побережье","Природа и водопады","Животный мир и парки","Храмы и история","Горы и виды","Озёра и реки"],
+    results:"Интересные места",
+    loading:"Загрузка мест...",
+    empty:"Места не найдены. Попробуйте другой запрос.",
+    noteLabel:"ПУТЕШЕСТВУЙТЕ УВЕРЕННО",
+    noteTitle:"Исследуйте в своём<br><em>темпе.</em>",
+    noteDesc:"Маршруты, расстояния и время в пути зависят от состояния дорог. Перед поездкой проверьте Google Maps.",
+    mapButton:"Открыть Google Maps ↗",
+    cardDesc:"Откройте для себя это место на юге Шри-Ланки.",
+    routeButton:"Маршрут, расстояние и время ↗",
+    categories:["Пляжи и побережье","Природа и водопады","Животный мир и парки","Храмы и история","Горы и виды","Озёра и реки"],
+    places:"мест",
+    footer:"The Village Island. Южная Шри-Ланка."
+  },
+  zh: {
+    nav:["我们的故事","体验活动","探索周边","联系我们"],
+    home:"← 首页",
+    heroLabel:"探索斯里兰卡南部",
+    heroTitle:"探索斯里兰卡<br><em>南部地区。</em>",
+    heroDesc:"从美丽海滩、隐秘瀑布到古老寺庙、野生动物和山地风光，探索斯里兰卡南部的精彩景点。",
+    origin:"您的旅程从 THE VILLAGE ISLAND · MODARAWANA 开始",
+    routeNote:"选择目的地，即可在 Google 地图中查看驾车路线、道路距离和预计行程时间。",
+    introLabel:"探索精彩世界",
+    introTitle:"寻找您的下一场<br><em>冒险。</em>",
+    introDesc:"探索斯里兰卡南部景点。搜索地点并打开 Google 地图查看从 The Village Island 出发的路线。",
+    searchLabel:"搜索目的地",
+    placeholder:"搜索海滩、瀑布、寺庙...",
+    filters:["所有地点","海滩与海岸","自然与瀑布","野生动物与公园","寺庙与历史","山脉与景观","湖泊与河流"],
+    results:"值得探索的地点",
+    loading:"正在加载地点...",
+    empty:"没有找到目的地，请尝试其他搜索。",
+    noteLabel:"安心出行",
+    noteTitle:"按照自己的<br><em>节奏探索。</em>",
+    noteDesc:"路线、距离和行程时间可能因道路状况而变化。出行前请查看 Google 地图获取最新路线。",
+    mapButton:"打开 Google 地图 ↗",
+    cardDesc:"探索斯里兰卡南部的这个目的地。",
+    routeButton:"查看路线、距离和时间 ↗",
+    categories:["海滩与海岸","自然与瀑布","野生动物与公园","寺庙与历史","山脉与景观","湖泊与河流"],
+    places:"个地点",
+    footer:"The Village Island. 斯里兰卡南部。"
+  },
+  ja: {
+    nav:["私たちの物語","体験","周辺を探す","お問い合わせ"],
+    home:"← ホーム",
+    heroLabel:"スリランカ南部を発見",
+    heroTitle:"スリランカ南部を<br><em>探索しましょう。</em>",
+    heroDesc:"美しいビーチや隠れた滝、古代寺院、野生動物、山々の景色など、スリランカ南部の魅力を発見してください。",
+    origin:"旅の出発地：THE VILLAGE ISLAND · MODARAWANA",
+    routeNote:"目的地を選択すると、Google マップで車のルート、道路距離、予想所要時間を確認できます。",
+    introLabel:"発見に満ちた世界",
+    introTitle:"次の<br><em>冒険を見つけましょう。</em>",
+    introDesc:"スリランカ南部の観光地を探索しましょう。場所を検索して Google マップでルートを確認できます。",
+    searchLabel:"観光地を検索",
+    placeholder:"ビーチ、滝、寺院を検索...",
+    filters:["すべて","ビーチと海岸","自然と滝","野生動物と公園","寺院と歴史","山と景色","湖と川"],
+    results:"おすすめの観光地",
+    loading:"読み込み中...",
+    empty:"観光地が見つかりません。別の言葉で検索してください。",
+    noteLabel:"安心して旅を楽しむ",
+    noteTitle:"自分の<br><em>ペースで探索。</em>",
+    noteDesc:"道路状況や選択したルートによって距離や所要時間は変わります。出発前に Google マップで最新情報を確認してください。",
+    mapButton:"Google マップを開く ↗",
+    cardDesc:"スリランカ南部のこの場所を探索しましょう。",
+    routeButton:"ルート・距離・時間を見る ↗",
+    categories:["ビーチと海岸","自然と滝","野生動物と公園","寺院と歴史","山と景色","湖と川"],
+    places:"か所",
+    footer:"The Village Island. スリランカ南部。"
+  },
+  it: {
+    nav:["La nostra storia","Esperienze","Scoprire","Contatti"],
+    home:"← Home",
+    heroLabel:"SCOPRI IL SUD",
+    heroTitle:"Esplora il sud<br><em>dello Sri Lanka.</em>",
+    heroDesc:"Dalle splendide spiagge alle cascate nascoste, dagli antichi templi alla fauna selvatica e ai paesaggi montani: scopri il sud dello Sri Lanka.",
+    origin:"IL TUO VIAGGIO INIZIA A THE VILLAGE ISLAND · MODARAWANA",
+    routeNote:"Scegli una destinazione per visualizzare percorso in auto, distanza stradale e tempo di percorrenza stimato su Google Maps.",
+    introLabel:"UN MONDO DA SCOPRIRE",
+    introTitle:"Trova la tua prossima<br><em>avventura.</em>",
+    introDesc:"Esplora le destinazioni del sud dello Sri Lanka. Cerca un luogo e apri Google Maps per vedere il percorso.",
+    searchLabel:"Cerca destinazioni",
+    placeholder:"Cerca spiagge, cascate, templi...",
+    filters:["Tutti i luoghi","Spiagge e costa","Natura e cascate","Fauna e parchi","Templi e storia","Montagne e panorami","Laghi e fiumi"],
+    results:"Luoghi da scoprire",
+    loading:"Caricamento luoghi...",
+    empty:"Nessuna destinazione trovata. Prova un'altra ricerca.",
+    noteLabel:"VIAGGIA IN SICUREZZA",
+    noteTitle:"Esplora al tuo<br><em>ritmo.</em>",
+    noteDesc:"Percorsi, distanze e tempi possono variare in base alle condizioni stradali. Controlla Google Maps prima di partire.",
+    mapButton:"Apri Google Maps ↗",
+    cardDesc:"Esplora questa destinazione nel sud dello Sri Lanka.",
+    routeButton:"Visualizza percorso, distanza e tempo ↗",
+    categories:["Spiagge e costa","Natura e cascate","Fauna e parchi","Templi e storia","Montagne e panorami","Laghi e fiumi"],
+    places:"luoghi",
+    footer:"The Village Island. Sri Lanka meridionale."
+  },
+  hi: {
+    nav:["हमारी कहानी","अनुभव","घूमें और जानें","संपर्क करें"],
+    home:"← मुख्य पृष्ठ",
+    heroLabel:"दक्षिणी श्रीलंका की खोज करें",
+    heroTitle:"दक्षिणी श्रीलंका<br><em>की सैर करें।</em>",
+    heroDesc:"खूबसूरत समुद्र तटों, छिपे झरनों, प्राचीन मंदिरों, वन्यजीवों और पहाड़ी दृश्यों के साथ दक्षिणी श्रीलंका की सुंदर जगहों को जानें।",
+    origin:"आपकी यात्रा THE VILLAGE ISLAND · MODARAWANA से शुरू होती है",
+    routeNote:"किसी स्थान को चुनें और Google Maps में ड्राइविंग मार्ग, सड़क की दूरी और अनुमानित समय देखें।",
+    introLabel:"खोज की एक नई दुनिया",
+    introTitle:"अपना अगला<br><em>रोमांच खोजें।</em>",
+    introDesc:"दक्षिणी श्रीलंका के पर्यटन स्थलों को देखें। जगह खोजें और Google Maps में मार्ग खोलें।",
+    searchLabel:"पर्यटन स्थल खोजें",
+    placeholder:"समुद्र तट, झरने, मंदिर खोजें...",
+    filters:["सभी स्थान","समुद्र तट और तटरेखा","प्रकृति और झरने","वन्यजीव और पार्क","मंदिर और इतिहास","पहाड़ और दृश्य","झीलें और नदियाँ"],
+    results:"देखने योग्य स्थान",
+    loading:"स्थान लोड हो रहे हैं...",
+    empty:"कोई स्थान नहीं मिला। दूसरी खोज आज़माएँ।",
+    noteLabel:"निश्चिंत होकर यात्रा करें",
+    noteTitle:"अपनी<br><em>गति से घूमें।</em>",
+    noteDesc:"सड़क की स्थिति और चुने गए मार्ग के अनुसार दूरी और यात्रा का समय बदल सकता है। यात्रा से पहले Google Maps देखें।",
+    mapButton:"Google Maps खोलें ↗",
+    cardDesc:"दक्षिणी श्रीलंका के इस स्थान को देखें।",
+    routeButton:"मार्ग, दूरी और समय देखें ↗",
+    categories:["समुद्र तट और तटरेखा","प्रकृति और झरने","वन्यजीव और पार्क","मंदिर और इतिहास","पहाड़ और दृश्य","झीलें और नदियाँ"],
+    places:"स्थान",
+    footer:"The Village Island. दक्षिणी श्रीलंका।"
+  },
+  ta: {
+    nav:["எங்கள் கதை","அனுபவங்கள்","சுற்றிப் பாருங்கள்","தொடர்பு கொள்ள"],
+    home:"← முகப்பு",
+    heroLabel:"தென் இலங்கையைக் கண்டறியுங்கள்",
+    heroTitle:"தென் இலங்கையை<br><em>ஆராயுங்கள்.</em>",
+    heroDesc:"அழகிய கடற்கரைகள், மறைந்த நீர்வீழ்ச்சிகள், பழமையான கோவில்கள், வனவிலங்குகள் மற்றும் மலைக் காட்சிகள் என தென் இலங்கையின் சிறப்பிடங்களைக் கண்டறியுங்கள்.",
+    origin:"உங்கள் பயணம் THE VILLAGE ISLAND · MODARAWANA-வில் தொடங்குகிறது",
+    routeNote:"ஒரு இடத்தைத் தேர்ந்தெடுத்து Google Maps-இல் வாகனப் பாதை, சாலைத் தூரம் மற்றும் பயண நேரத்தைக் காணுங்கள்.",
+    introLabel:"கண்டறிய ஒரு புதிய உலகம்",
+    introTitle:"உங்கள் அடுத்த<br><em>சாகசத்தைக் கண்டறியுங்கள்.</em>",
+    introDesc:"தென் இலங்கையின் சுற்றுலாத் தலங்களை ஆராயுங்கள். இடத்தைத் தேடி Google Maps-இல் பாதையைத் திறக்கவும்.",
+    searchLabel:"சுற்றுலாத் தலங்களைத் தேடுங்கள்",
+    placeholder:"கடற்கரைகள், நீர்வீழ்ச்சிகள், கோவில்களைத் தேடுங்கள்...",
+    filters:["அனைத்து இடங்களும்","கடற்கரைகள் மற்றும் கரையோரம்","இயற்கை மற்றும் நீர்வீழ்ச்சிகள்","வனவிலங்குகள் மற்றும் பூங்காக்கள்","கோவில்கள் மற்றும் வரலாறு","மலைகள் மற்றும் காட்சிகள்","ஏரிகள் மற்றும் ஆறுகள்"],
+    results:"பார்வையிட வேண்டிய இடங்கள்",
+    loading:"இடங்கள் ஏற்றப்படுகின்றன...",
+    empty:"இடங்கள் எதுவும் கிடைக்கவில்லை. வேறு தேடலை முயற்சிக்கவும்.",
+    noteLabel:"நம்பிக்கையுடன் பயணம் செய்யுங்கள்",
+    noteTitle:"உங்கள்<br><em>வேகத்தில் ஆராயுங்கள்.</em>",
+    noteDesc:"சாலை நிலை மற்றும் தேர்ந்தெடுத்த பாதையைப் பொறுத்து தூரமும் பயண நேரமும் மாறலாம். பயணத்திற்கு முன் Google Maps-ஐப் பார்க்கவும்.",
+    mapButton:"Google Maps திறக்கவும் ↗",
+    cardDesc:"தென் இலங்கையில் உள்ள இந்த இடத்தை ஆராயுங்கள்.",
+    routeButton:"பாதை, தூரம் மற்றும் நேரத்தைக் காண்க ↗",
+    categories:["கடற்கரைகள் மற்றும் கரையோரம்","இயற்கை மற்றும் நீர்வீழ்ச்சிகள்","வனவிலங்குகள் மற்றும் பூங்காக்கள்","கோவில்கள் மற்றும் வரலாறு","மலைகள் மற்றும் காட்சிகள்","ஏரிகள் மற்றும் ஆறுகள்"],
+    places:"இடங்கள்",
+    footer:"The Village Island. தென் இலங்கை."
+  },
+  bn: {
+    nav:["আমাদের গল্প","অভিজ্ঞতা","ঘুরে দেখুন","যোগাযোগ"],
+    home:"← হোম",
+    heroLabel:"দক্ষিণ শ্রীলঙ্কা আবিষ্কার করুন",
+    heroTitle:"দক্ষিণ শ্রীলঙ্কা<br><em>ঘুরে দেখুন।</em>",
+    heroDesc:"সুন্দর সমুদ্রসৈকত, লুকানো জলপ্রপাত, প্রাচীন মন্দির, বন্যপ্রাণী ও পাহাড়ি দৃশ্যের মাধ্যমে দক্ষিণ শ্রীলঙ্কার সৌন্দর্য আবিষ্কার করুন।",
+    origin:"আপনার যাত্রা শুরু THE VILLAGE ISLAND · MODARAWANA থেকে",
+    routeNote:"যেকোনো গন্তব্য বেছে Google Maps-এ গাড়ির পথ, সড়ক দূরত্ব ও আনুমানিক সময় দেখুন।",
+    introLabel:"আবিষ্কারের এক নতুন জগৎ",
+    introTitle:"আপনার পরবর্তী<br><em>অভিযান খুঁজুন।</em>",
+    introDesc:"দক্ষিণ শ্রীলঙ্কার গন্তব্যগুলো ঘুরে দেখুন। স্থান খুঁজুন এবং Google Maps-এ পথ খুলুন।",
+    searchLabel:"গন্তব্য খুঁজুন",
+    placeholder:"সমুদ্রসৈকত, জলপ্রপাত, মন্দির খুঁজুন...",
+    filters:["সব স্থান","সমুদ্রসৈকত ও উপকূল","প্রকৃতি ও জলপ্রপাত","বন্যপ্রাণী ও পার্ক","মন্দির ও ইতিহাস","পাহাড় ও দৃশ্য","হ্রদ ও নদী"],
+    results:"দেখার মতো স্থান",
+    loading:"স্থান লোড হচ্ছে...",
+    empty:"কোনো গন্তব্য পাওয়া যায়নি। অন্যভাবে খুঁজুন।",
+    noteLabel:"নিশ্চিন্তে ভ্রমণ করুন",
+    noteTitle:"নিজের<br><em>গতিতে ঘুরে দেখুন।</em>",
+    noteDesc:"রাস্তার অবস্থা ও নির্বাচিত পথ অনুযায়ী দূরত্ব এবং সময় পরিবর্তিত হতে পারে। যাত্রার আগে Google Maps দেখুন।",
+    mapButton:"Google Maps খুলুন ↗",
+    cardDesc:"দক্ষিণ শ্রীলঙ্কার এই স্থানটি ঘুরে দেখুন।",
+    routeButton:"পথ, দূরত্ব ও সময় দেখুন ↗",
+    categories:["সমুদ্রসৈকত ও উপকূল","প্রকৃতি ও জলপ্রপাত","বন্যপ্রাণী ও পার্ক","মন্দির ও ইতিহাস","পাহাড় ও দৃশ্য","হ্রদ ও নদী"],
+    places:"টি স্থান",
+    footer:"The Village Island. দক্ষিণ শ্রীলঙ্কা।"
+  },
+  ko: {
+    nav:["우리의 이야기","체험","주변 탐방","문의하기"],
+    home:"← 홈",
+    heroLabel:"스리랑카 남부를 발견하세요",
+    heroTitle:"스리랑카 남부를<br><em>탐험하세요.</em>",
+    heroDesc:"아름다운 해변과 숨겨진 폭포부터 고대 사원, 야생동물과 산악 풍경까지 스리랑카 남부의 특별한 장소를 만나보세요.",
+    origin:"여행은 THE VILLAGE ISLAND · MODARAWANA에서 시작됩니다",
+    routeNote:"목적지를 선택하면 Google 지도에서 자동차 경로, 도로 거리와 예상 이동 시간을 확인할 수 있습니다.",
+    introLabel:"발견의 세계",
+    introTitle:"다음<br><em>모험을 찾아보세요.</em>",
+    introDesc:"스리랑카 남부의 여행지를 둘러보세요. 장소를 검색하고 Google 지도에서 경로를 확인하세요.",
+    searchLabel:"여행지 검색",
+    placeholder:"해변, 폭포, 사원 검색...",
+    filters:["전체 장소","해변과 해안","자연과 폭포","야생동물과 공원","사원과 역사","산과 전망","호수와 강"],
+    results:"둘러볼 장소",
+    loading:"장소를 불러오는 중...",
+    empty:"검색 결과가 없습니다. 다른 검색어를 입력해 보세요.",
+    noteLabel:"안전하고 즐거운 여행",
+    noteTitle:"자신만의<br><em>속도로 탐험하세요.</em>",
+    noteDesc:"도로 상황과 선택한 경로에 따라 거리와 이동 시간이 달라질 수 있습니다. 출발 전에 Google 지도를 확인하세요.",
+    mapButton:"Google 지도 열기 ↗",
+    cardDesc:"스리랑카 남부의 이 여행지를 탐험해 보세요.",
+    routeButton:"경로, 거리 및 시간 보기 ↗",
+    categories:["해변과 해안","자연과 폭포","야생동물과 공원","사원과 역사","산과 전망","호수와 강"],
+    places:"곳",
+    footer:"The Village Island. 스리랑카 남부."
+  }
+};
+
+let currentPlacesLanguage = "en";
+
+function applyPlacesLanguage(lang) {
+  const t = placesTranslations[lang] || placesTranslations.en;
+  currentPlacesLanguage = placesTranslations[lang] ? lang : "en";
+  document.documentElement.lang = currentPlacesLanguage;
+
+  const setText = (selector, value) => {
+    const el = document.querySelector(selector);
+    if (el) el.textContent = value;
+  };
+  const setHTML = (selector, value) => {
+    const el = document.querySelector(selector);
+    if (el) el.innerHTML = value;
+  };
+
+  document.querySelectorAll("nav a").forEach((a, i) => {
+    if (t.nav[i]) a.textContent = t.nav[i];
+  });
+
+  setText(".places-nav-link", t.home);
+  setText(".places-hero .section-label", t.heroLabel);
+  setHTML(".places-hero h1", t.heroTitle);
+
+  const heroPs = document.querySelectorAll(".places-hero-content > p");
+  if (heroPs[1]) heroPs[1].textContent = t.heroDesc;
+  if (heroPs[2]) heroPs[2].textContent = t.origin;
+  if (heroPs[3]) heroPs[3].textContent = t.routeNote;
+
+  setText(".places-intro .section-label", t.introLabel);
+  setHTML(".places-intro h2", t.introTitle);
+  const introPs = document.querySelectorAll(".places-intro > p");
+  if (introPs[1]) introPs[1].textContent = t.introDesc;
+
+  setText(".places-search-label", t.searchLabel);
+  if (search) search.placeholder = t.placeholder;
+
+  const filterButtons = filters.querySelectorAll("button[data-filter]");
+  filterButtons.forEach((button, i) => {
+    if (t.filters[i]) button.textContent = t.filters[i];
+  });
+
+  setText(".places-results-heading h2", t.results);
+  setText(".places-empty", t.empty);
+
+  setText(".places-note .section-label", t.noteLabel);
+  setHTML(".places-note h2", t.noteTitle);
+  const notePs = document.querySelectorAll(".places-note > p");
+  if (notePs[1]) notePs[1].textContent = t.noteDesc;
+
+  const mapButton = document.querySelector(".places-note .button");
+  if (mapButton) mapButton.textContent = t.mapButton;
+
+  const footer = document.querySelector("footer > span");
+  if (footer) footer.textContent = "© " + new Date().getFullYear() + " " + t.footer;
+
+  document.title = t.results + " | The Village Island";
+
+  const selector = document.getElementById("places-language-select");
+  if (selector) selector.value = currentPlacesLanguage;
+
+  renderPlaces();
+}
+
 const grid = document.getElementById("places-grid");
 const search = document.getElementById("place-search");
 const count = document.getElementById("places-count");
@@ -175,14 +567,14 @@ function renderPlaces() {
 
     const label = document.createElement("span");
     label.className = "place-card-category";
-    label.textContent = categoryNames[category];
+    label.textContent = placesTranslations[currentPlacesLanguage].categories[["beaches","nature","wildlife","culture","mountains","water"].indexOf(category)] || categoryNames[category];
 
     const heading = document.createElement("h3");
     heading.textContent = name;
 
     const description = document.createElement("p");
     description.textContent =
-      "Explore this destination in Southern Sri Lanka.";
+      placesTranslations[currentPlacesLanguage].cardDesc;
 
     info.append(label, heading, description);
 
@@ -191,14 +583,14 @@ function renderPlaces() {
     link.href = makeDirectionsUrl(name);
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = "View Route, Distance & Time ↗";
+    link.textContent = placesTranslations[currentPlacesLanguage].routeButton;
     link.setAttribute("aria-label", "Get driving directions to " + name);
 
     card.append(info, link);
     grid.appendChild(card);
   });
 
-  count.textContent = filtered.length + " places";
+  count.textContent = filtered.length + " " + placesTranslations[currentPlacesLanguage].places;
   empty.hidden = filtered.length !== 0;
 }
 
@@ -219,4 +611,14 @@ search.addEventListener("input", renderPlaces);
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-renderPlaces();
+const placesLanguageSelect = document.getElementById("places-language-select");
+const savedPlacesLanguage = localStorage.getItem("villageIslandLanguage") || "en";
+applyPlacesLanguage(savedPlacesLanguage);
+
+if (placesLanguageSelect) {
+  placesLanguageSelect.addEventListener("change", () => {
+    const selected = placesLanguageSelect.value;
+    localStorage.setItem("villageIslandLanguage", selected);
+    applyPlacesLanguage(selected);
+  });
+}

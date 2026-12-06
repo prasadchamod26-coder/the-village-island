@@ -199,6 +199,8 @@ function applyLanguage(lang) {
   set("#discover .discover-copy p:nth-of-type(2)",t.discover[3]);
   set(".panel-caption span",t.discover[4]);
   set(".panel-caption strong",t.discover[5]);
+  const tourismButton = document.querySelector(".tourism-button");
+  if (tourismButton) tourismButton.innerHTML = ({en:"Tourist Places to Explore from Our Location",si:"අපේ ස්ථානයේ සිට නැරඹිය හැකි සංචාරක ස්ථාන",de:"Sehenswürdigkeiten in unserer Umgebung",fr:"Sites touristiques à découvrir depuis notre lieu",ru:"Достопримечательности рядом с нами",zh:"从我们这里出发可游览的景点",ja:"当施設から訪れることができる観光地",it:"Luoghi turistici da visitare dalla nostra struttura",hi:"हमारे स्थान से घूमने योग्य पर्यटन स्थल",ta:"எங்கள் இடத்திலிருந்து பார்வையிடக்கூடிய சுற்றுலாத் தலங்கள்",bn:"আমাদের স্থান থেকে ঘুরে দেখার পর্যটন স্থান",ko:"우리 위치에서 방문할 수 있는 관광 명소"}[lang] || "Tourist Places") + " <span>→</span>";
 
   set(".coming .section-label",t.coming[0]);
   set(".coming h2",t.coming[1]);
