@@ -901,8 +901,8 @@ async function findPlacePhoto(name) {
   if (!terms.length) return null;
   const params = new URLSearchParams({
     action: "query", generator: "search",
-    gsrsearch: "filemime:bitmap " + terms.join(" "),
-    gsrnamespace: "6", gsrlimit: "8",
+    gsrsearch: terms.join(" "),
+    gsrnamespace: "6", gsrlimit: "30",
     prop: "imageinfo", iiprop: "url|extmetadata",
     iiurlwidth: "480", format: "json", origin: "*"
   });
