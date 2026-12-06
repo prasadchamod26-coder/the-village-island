@@ -292,3 +292,9 @@
   font-weight: 600;
   letter-spacing: .2px;
 }
+
+
+/* Visually distinguish approximate planning estimates from checked routes */
+.place-route-approx {
+  color: #927343 !important;
+}
