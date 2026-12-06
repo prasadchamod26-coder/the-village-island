@@ -504,7 +504,7 @@ const placesTranslations = {
     routeButton:"Voir l’itinéraire, la distance et la durée ↗",
     categories:["Plages et côte","Nature et cascades","Faune et parcs","Temples et histoire","Montagnes et vues","Lacs et rivières"],
     places:"lieux",
-    footer:"The Village Island. Sud du Sri Lanka."
+    footer:"The Village Island. Province du Sud, Sri Lanka."
   },
   ru: {
     nav:["Наша история","Впечатления","Открытия","Связаться"],
