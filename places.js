@@ -881,7 +881,7 @@ const placePhotoCache = new Map();
 
 function photoSearchTerms(name) {
   const stop = new Set(["the","and","of","near","sri","lanka","beach","temple","falls","waterfall","national","park","island","lake","river","viewpoint","point","garden","sanctuary","project","entrance","hill","rock","fort","ella"]);
-  return name.toLowerCase().replace(/[^a-z0-9\\s-]/g, " ").split(/\\s+/)
+  return name.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/)
     .filter(word => word.length > 2 && !stop.has(word));
 }
 
