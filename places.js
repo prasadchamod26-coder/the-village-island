@@ -1,5 +1,16 @@
 const ORIGIN = "6.1180974,80.7152545";
 
+// Verified road-route estimates from The Village Island (OSRM / OpenStreetMap).
+// Only destinations with a checked road snap and route are listed here.
+const verifiedRoadRoutes = {
+  "Kiruwana Ella": { distance: "41.7 km", duration: "60 min" },
+  "Lankaberiya Waterfall": { distance: "57.0 km", duration: "80 min" },
+  "Sandagiri Stupa": { distance: "86.3 km", duration: "80 min" },
+  "Sinharaja Aranya Senasanaya": { distance: "65.2 km", duration: "86 min" },
+  "Sella Kataragama": { distance: "94.5 km", duration: "89 min" },
+  "Chandrika Lake": { distance: "19.9 km", duration: "27 min" }
+};
+
 const places = [
   // BEACHES & COAST
   ["Nilwella Underwater Gallery","beaches"],
@@ -576,7 +587,19 @@ function renderPlaces() {
     description.textContent =
       placesTranslations[currentPlacesLanguage].cardDesc;
 
-    info.append(label, heading, description);
+    const route = verifiedRoadRoutes[name];
+    if (route) {
+      const routeInfo = document.createElement("p");
+      routeInfo.className = "place-route-info";
+      routeInfo.textContent = `${route.distance} · ~${route.duration} drive`;
+      routeInfo.setAttribute(
+        "aria-label",
+        `Estimated driving distance from The Village Island: ${route.distance}, approximately ${route.duration}`
+      );
+      info.append(label, heading, description, routeInfo);
+    } else {
+      info.append(label, heading, description);
+    }
 
     const link = document.createElement("a");
     link.className = "place-directions";
