@@ -210,8 +210,23 @@ function applyLanguage(lang) {
   set("#contact .section-label",t.contact[0]);
   set("#contact h2",t.contact[1]);
   set("#contact > div:first-child > p",t.contact[2]);
-  set(".contact-card .muted",t.contact[3]);
-  set(".contact-card .text-link","" + t.contact[4] + " <span>↗</span>");
+  const contactInfo = {
+    en:"Use the email or WhatsApp links below to contact us.",
+    si:"පහත විද්‍යුත් තැපෑල හෝ WhatsApp සබැඳි ඔස්සේ අප හා සම්බන්ධ වන්න.",
+    de:"Kontaktieren Sie uns über die E-Mail- oder WhatsApp-Links unten.",
+    fr:"Contactez-nous via les liens e-mail ou WhatsApp ci-dessous.",
+    ru:"Свяжитесь с нами по электронной почте или через WhatsApp по ссылкам ниже.",
+    zh:"请通过下方的电子邮件或 WhatsApp 链接与我们联系。",
+    ja:"以下のメールまたはWhatsAppのリンクからお問い合わせください。",
+    it:"Contattaci tramite i link e-mail o WhatsApp qui sotto.",
+    hi:"नीचे दिए गए ईमेल या WhatsApp लिंक से हमसे संपर्क करें।",
+    ta:"கீழே உள்ள மின்னஞ்சல் அல்லது WhatsApp இணைப்புகள் மூலம் எங்களைத் தொடர்புகொள்ளுங்கள்.",
+    bn:"নিচের ইমেইল বা WhatsApp লিংকের মাধ্যমে আমাদের সঙ্গে যোগাযোগ করুন।",
+    ko:"아래 이메일 또는 WhatsApp 링크를 통해 문의해 주세요."
+  };
+  set(".contact-card .muted",contactInfo[lang] || contactInfo.en);
+  const emailLink = document.querySelector('.contact-card a[href^="mailto:"]');
+  if (emailLink) emailLink.innerHTML = t.contact[4] + " <span>↗</span>";
 
   const footer = document.querySelector("footer > span");
   if (footer) footer.innerHTML = "© " + new Date().getFullYear() + " " + t.footer;
