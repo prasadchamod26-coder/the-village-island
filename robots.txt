@@ -1,4 +1,27 @@
+# Public tourism website. Allow search engines and AI assistants to fetch public pages.
 User-agent: *
+Allow: /
+
+# Explicit access for major search and AI discovery crawlers.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
 Allow: /
 
 Sitemap: https://prasadchamod26-coder.github.io/the-village-island/sitemap.xml
