@@ -1,5 +1,23 @@
 const ORIGIN = "6.1180974,80.7152545";
 
+// Keep the mobile navigation usable on the places directory page.
+const menuToggle = document.querySelector(".menu-toggle");
+const siteNav = document.querySelector(".site-header nav");
+if (menuToggle && siteNav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = siteNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.textContent = isOpen ? "×" : "☰";
+  });
+  siteNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      siteNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    });
+  });
+}
+
 // Verified road-route estimates from The Village Island (OSRM / OpenStreetMap).
 // Only destinations with a checked road snap and route are listed here.
 const verifiedRoadRoutes = {
